@@ -28,13 +28,13 @@
       "statusCode": 301
     },
     {
-      "source": "/independent-vs-agency-escorts-karachi",
-      "destination": "/independent-vs-agency-concierge-karachi/",
+      "source": "/independent-vs-agency-concierge-karachi",
+      "destination": "/independent-vs-agency-escorts-karachi/",
       "statusCode": 301
     },
     {
-      "source": "/independent-vs-agency-escorts-karachi/",
-      "destination": "/independent-vs-agency-concierge-karachi/",
+      "source": "/independent-vs-agency-concierge-karachi/",
+      "destination": "/independent-vs-agency-escorts-karachi/",
       "statusCode": 301
     }
   ],
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "source": "/(sitemap.xml|robots.txt)",
+      "source": "/(sitemap.xml|robots.txt|llms.txt)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
       ]
@@ -66,19 +66,7 @@
       "has": [
         {
           "type": "host",
-          "value": "karachiescortsorg.vercel.app"
-        }
-      ],
-      "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
-      ]
-    },
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "karachiescorts-orgg.vercel.app"
+          "value": ".*\\.vercel\\.app"
         }
       ],
       "headers": [

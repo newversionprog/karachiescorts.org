@@ -131,6 +131,52 @@ function initMobileNavigation(): void {
   });
 }
 
+type AnalyticsEventParams = Record<string, string | number | boolean>;
+
+declare global {
+  interface Window {
+    dataLayer?: Array<Record<string, unknown>>;
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+function trackEvent(eventName: string, params: AnalyticsEventParams = {}): void {
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params);
+    } else if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({event: eventName, ...params});
+    }
+  } catch {
+    // Ignore analytics errors so user flows never break.
+  }
+}
+
+function initConversionTracking(): void {
+  document.addEventListener('click', (event) => {
+    const target = (event.target as Element | null)?.closest('a');
+    if (!target) return;
+    const href = target.getAttribute('href') || '';
+    if (href.startsWith('https://wa.me/')) {
+      trackEvent('whatsapp_click', {
+        link_location: target.closest('header')
+          ? 'header'
+          : target.closest('footer')
+            ? 'footer'
+            : target.classList.contains('whatsapp-float')
+              ? 'floating_button'
+              : 'page_body',
+        page_path: window.location.pathname,
+      });
+    } else if (target.classList.contains('hotel-btn-enquire')) {
+      trackEvent('hotel_enquiry_click', {
+        destination: href,
+        page_path: window.location.pathname,
+      });
+    }
+  });
+}
+
 function initScrollReveal(): void {
   const items = Array.from(document.querySelectorAll<HTMLElement>('.reveal-up'));
   if (items.length === 0) return;
@@ -141,6 +187,8 @@ function initScrollReveal(): void {
     return;
   }
 
+  document.documentElement.classList.add('reveal-ready');
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -150,10 +198,17 @@ function initScrollReveal(): void {
         }
       });
     },
-    {threshold: 0.1, rootMargin: '0px 0px -24px 0px'}
+    {threshold: 0.08, rootMargin: '0px 0px -20px 0px'}
   );
 
-  items.forEach((el) => observer.observe(el));
+  items.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 1.05) {
+      el.classList.add('is-visible');
+    } else {
+      observer.observe(el);
+    }
+  });
 }
 
 function initGalleryLightbox(): void {
@@ -180,6 +235,7 @@ function initGalleryLightbox(): void {
       if (dialogTitle) dialogTitle.textContent = title;
       if (dialogCaption) dialogCaption.textContent = caption;
 
+      trackEvent('gallery_lightbox_open', {item_title: title});
       dialog.showModal();
     });
   });
@@ -216,9 +272,14 @@ function initContactEnquiryForm(): void {
     const districtEl = form.elements.namedItem('district') as HTMLSelectElement | null;
     const notesEl = form.elements.namedItem('notes') as HTMLTextAreaElement | null;
     if (districtEl && hotelPrefill.district) {
-      districtEl.value = hotelPrefill.district;
+      const hasOption = Array.from(districtEl.options).some(
+        (opt) => opt.value === hotelPrefill.district
+      );
+      if (hasOption) {
+        districtEl.value = hotelPrefill.district;
+      }
     }
-    if (notesEl && !notesEl.value.trim()) {
+    if (notesEl && !notesEl.value.trim() && hotelPrefill.notes) {
       notesEl.value = hotelPrefill.notes;
     }
   }
@@ -260,6 +321,9 @@ function initContactEnquiryForm(): void {
 
     const result = validateEnquiry(payload);
     if (!result.valid) {
+      trackEvent('enquiry_form_error', {
+        error_fields: Object.keys(result.errors).join(','),
+      });
       let firstInvalidName: keyof EnquiryPayload | null = null;
       fieldNames.forEach((name) => {
         const message = result.errors[name];
@@ -289,10 +353,16 @@ function initContactEnquiryForm(): void {
     const whatsappUrl = buildWhatsAppEnquiryUrl(payload, referenceCode);
     const prefillPreview = formatWhatsAppPrefillText(payload, referenceCode);
 
+    trackEvent('enquiry_form_submit', {
+      district: payload.district.trim(),
+      service_type: payload.serviceType.trim(),
+      reference_code: referenceCode,
+    });
+
     if (statusBanner) {
       statusBanner.removeAttribute('hidden');
       statusBanner.innerHTML = `
-        <p class="font-display text-base font-semibold text-[#d1ab30] mb-1">Opening WhatsApp · Reference ${referenceCode}</p>
+        <p class="font-display text-base font-semibold text-[#d1ab30] mb-1">Ready for WhatsApp · Reference ${referenceCode}</p>
         <p class="text-sm text-[#d2d2d2] mb-3">Thank you, ${escapeHtml(payload.fullName.trim())}. Your enquiry for <strong>${escapeHtml(summaryLine)}</strong> is ready to send to WhatsApp (+92 307 4277717).</p>
         <pre class="text-xs text-[#a3a3a3] whitespace-pre-wrap bg-[#0d0d0d] border border-white/10 p-3 mb-4 font-mono">${escapeHtml(prefillPreview)}</pre>
         <a
@@ -305,18 +375,16 @@ function initContactEnquiryForm(): void {
           Open WhatsApp Chat
         </a>
       `;
+      statusBanner.scrollIntoView({behavior: 'smooth', block: 'nearest'});
     }
 
     form.reset();
 
-    const launcher = document.createElement('a');
-    launcher.href = whatsappUrl;
-    launcher.target = '_blank';
-    launcher.rel = 'noopener noreferrer';
-    launcher.style.display = 'none';
-    document.body.appendChild(launcher);
-    launcher.click();
-    launcher.remove();
+    try {
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    } catch {
+      // Fallback CTA button remains visible in #enquiry-status-banner.
+    }
   });
 }
 
@@ -332,5 +400,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initGalleryLightbox();
   initContactEnquiryForm();
+  initConversionTracking();
 });
+
  

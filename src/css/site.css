@@ -554,8 +554,7 @@ textarea:focus-visible {
   pointer-events: none;
   border: 1px solid rgba(209, 171, 48, 0.36);
   box-shadow: inset 0 1px 0 rgba(255, 245, 204, 0.14), inset 0 0 22px rgba(209, 171, 48, 0.12);
-  opacity: 0.32;
-  animation: luxGlowPulse 4.4s ease-in-out infinite;
+  opacity: 0.38;
   transition: opacity 280ms var(--ease-settle);
 }
 
@@ -568,24 +567,20 @@ textarea:focus-visible {
   background: linear-gradient(
     112deg,
     transparent 30%,
-    rgba(255, 248, 220, 0.07) 44%,
-    rgba(209, 171, 48, 0.22) 50%,
-    rgba(255, 248, 220, 0.07) 56%,
+    rgba(255, 248, 220, 0.06) 44%,
+    rgba(209, 171, 48, 0.18) 50%,
+    rgba(255, 248, 220, 0.06) 56%,
     transparent 70%
   );
-  transform: translate3d(-145%, 0, 0);
-  animation: luxLiveReflect 6.8s ease-in-out infinite;
-  will-change: transform;
+  opacity: 0;
+  transform: translate3d(-100%, 0, 0);
+  transition: opacity 280ms var(--ease-settle), transform 680ms var(--ease-settle);
 }
 
-.gallery-preview-grid article:nth-child(2) .media-frame::after,
-.gallery-preview-grid .gallery-preview-card:nth-child(2) .media-frame::after {
-  animation-delay: 1.4s;
-}
-
-.gallery-preview-grid article:nth-child(3) .media-frame::after,
-.gallery-preview-grid .gallery-preview-card:nth-child(3) .media-frame::after {
-  animation-delay: 2.8s;
+.media-frame:hover::after,
+.gallery-preview-card:hover .media-frame::after {
+  opacity: 1;
+  transform: translate3d(100%, 0, 0);
 }
 
 .media-frame:hover,
@@ -985,11 +980,16 @@ textarea:focus-visible {
 }
 
 
-/* Scroll reveal matching fadeInUp */
+/* Scroll reveal matching fadeInUp (progressive: visible without JS) */
 .reveal-up {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 480ms var(--ease-settle), transform 480ms var(--ease-settle);
+}
+
+.reveal-ready .reveal-up:not(.is-visible) {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 520ms var(--ease-settle), transform 520ms var(--ease-settle);
+  transform: translateY(16px);
 }
 
 .reveal-up.is-visible {
