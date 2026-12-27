@@ -1,45 +1,138 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://escortskarachi.co/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/og-cover-1200x630.jpg</image:loc>
+      <image:title>Escorts Karachi VIP Showcase</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/karachiescorts3.webp</image:loc>
+      <image:title>VIP Escorts in Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-private-dining.webp</image:loc>
+      <image:title>Escorts Karachi Private Evening Bookings</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-vip-transfer.webp</image:loc>
+      <image:title>VIP Reception Lounge in Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-coastal-terrace.webp</image:loc>
+      <image:title>Coastal Terrace Reception Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/welcome-hospitality-suite.webp</image:loc>
+      <image:title>Escorts Karachi Hospitality Suite</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/about-executive-arrival.webp</image:loc>
+      <image:title>Executive Arrival Karachi</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://escortskarachi.co/gallery/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://escortskarachi.co/about-us/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://escortskarachi.co/contact/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://escortskarachi.co/blog/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://escortskarachi.co/independent-vs-agency-concierge-karachi/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-private-dining.webp</image:loc>
+      <image:title>Escorts Karachi Gallery — Private Dining</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-vip-transfer.webp</image:loc>
+      <image:title>Escorts Karachi Gallery — VIP Lounge</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-coastal-terrace.webp</image:loc>
+      <image:title>Escorts Karachi Gallery — Coastal Terrace</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/welcome-hospitality-suite.webp</image:loc>
+      <image:title>Escorts Karachi Gallery — Hospitality Suite</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/about-executive-arrival.webp</image:loc>
+      <image:title>Escorts Karachi Gallery — Executive Arrival</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/hero-concierge-lounge.webp</image:loc>
+      <image:title>Escorts Karachi Gallery — Lounge</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://escortskarachi.co/marriott-and-pc-hotel-karachi/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/about-executive-arrival.webp</image:loc>
+      <image:title>Marriott and Pearl-Continental Hotel Karachi Escorts</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-private-dining.webp</image:loc>
+      <image:title>Club Road Hotel Outcall Escorts Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-vip-transfer.webp</image:loc>
+      <image:title>Civil Lines VIP Escorts Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-coastal-terrace.webp</image:loc>
+      <image:title>Karachi Five-Star Hotel Escort Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://escortskarachi.co/about-us/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/executive-escorts.webp</image:loc>
+      <image:title>About Escorts Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-vip-transfer.webp</image:loc>
+      <image:title>Escorts Karachi Approach</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://escortskarachi.co/contact/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/hero-concierge-lounge.webp</image:loc>
+      <image:title>Contact Escorts Karachi</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://escortskarachi.co/blog/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-private-dining.webp</image:loc>
+      <image:title>Escorts Karachi Blog and Guides</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/about-executive-arrival.webp</image:loc>
+      <image:title>Marriott and PC Hotel Karachi Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://escortskarachi.co/independent-vs-agency-concierge-karachi/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/hero-concierge-lounge.webp</image:loc>
+      <image:title>Independent vs Agency Escorts in Karachi</image:title>
+    </image:image>
   </url>
 </urlset>
