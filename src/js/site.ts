@@ -363,7 +363,7 @@ function initContactEnquiryForm(): void {
       statusBanner.removeAttribute('hidden');
       statusBanner.innerHTML = `
         <p class="font-display text-base font-semibold text-[#d1ab30] mb-1">Ready for WhatsApp · Reference ${referenceCode}</p>
-        <p class="text-sm text-[#d2d2d2] mb-3">Thank you, ${escapeHtml(payload.fullName.trim())}. Your enquiry for <strong>${escapeHtml(summaryLine)}</strong> is ready to send to WhatsApp (+92 307 4277717).</p>
+        <p class="text-sm text-[#d2d2d2] mb-3">Thank you, ${escapeHtml(payload.fullName.trim())}. Your enquiry for <strong>${escapeHtml(summaryLine)}</strong> is ready to send to WhatsApp (+92 370 3464100).</p>
         <pre class="text-xs text-[#a3a3a3] whitespace-pre-wrap bg-[#0d0d0d] border border-white/10 p-3 mb-4 font-mono">${escapeHtml(prefillPreview)}</pre>
         <a
           id="whatsapp-direct-link"

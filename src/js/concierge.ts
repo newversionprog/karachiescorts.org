@@ -91,7 +91,7 @@ export function formatWhatsAppPrefillText(input: EnquiryPayload, referenceCode: 
 export function buildWhatsAppEnquiryUrl(
   input: EnquiryPayload,
   referenceCode: string,
-  whatsappNumber = '923074277717'
+  whatsappNumber = '923703464100'
 ): string {
   const text = formatWhatsAppPrefillText(input, referenceCode);
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
@@ -100,7 +100,7 @@ export function buildWhatsAppEnquiryUrl(
 export function buildHotelWhatsAppUrl(
   hotelName: string,
   area: string,
-  whatsappNumber = '923074277717'
+  whatsappNumber = '923703464100'
 ): string {
   const text = [
     'Hello Escorts Karachi,',

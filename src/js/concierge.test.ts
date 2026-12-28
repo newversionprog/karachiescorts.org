@@ -79,14 +79,14 @@ test('buildWhatsAppEnquiryUrl encodes all form fields into prefilled WhatsApp UR
   assert.match(text, /District: Clifton Block 5/);
 
   const url = buildWhatsAppEnquiryUrl(validPayload, 'EK-12345');
-  assert.ok(url.startsWith('https://wa.me/923074277717?text='));
+  assert.ok(url.startsWith('https://wa.me/923703464100?text='));
   const decoded = decodeURIComponent(url.split('?text=')[1]);
   assert.equal(decoded, text);
 });
 
 test('buildHotelWhatsAppUrl and getHotelPrefillFromParams format hotel liaison details', () => {
   const url = buildHotelWhatsAppUrl('Pearl-Continental Hotel Karachi', 'Club Road, Civil Lines');
-  assert.ok(url.startsWith('https://wa.me/923074277717?text='));
+  assert.ok(url.startsWith('https://wa.me/923703464100?text='));
   const decoded = decodeURIComponent(url.split('?text=')[1]);
   assert.match(decoded, /Pearl-Continental Hotel Karachi/);
   assert.match(decoded, /Club Road, Civil Lines/);
